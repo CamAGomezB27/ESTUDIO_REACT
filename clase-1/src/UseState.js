@@ -1,10 +1,17 @@
-function UseState() {
+import React from "react";
+
+function UseState({ name }) {
+  const [error, setError] = React.useState(true);
+
   return (
     <div>
-      <h2> Elimianar UseState</h2>
+      <h2>Eliminar {name}</h2>
       <p>Por favor, escribe el código de seguridad</p>
+
+      {error && <p>Error: El código es incorrecto</p>}
+
       <input placeholder="Código de seguridad" />
-      <button>Comprobar</button>
+      <button onClick={() => setError((prev) => !prev)}>Comprobar</button>
     </div>
   );
 }
